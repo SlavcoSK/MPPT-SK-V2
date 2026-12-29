@@ -1,0 +1,62 @@
+Panel 100 W: Pmax 103.6 W, 10 W: 10.7 W, 2x100 W: 207.2 W
+
+1) AGM 12V 50Ah, 100W, 5A, slnečný deň
+   fázy: 0h:BULK → 11.78h:ABSORPCIA(14.45V,4.88A,SOC86%) → 14.14h:FLOAT(14.49V,1.34A,SOC94%) → 30.01h:BULK(12.77V,0.00A,SOC97%) → 30.54h:ABSORPCIA(14.46V,0.86A,SOC97%) → 32.44h:FLOAT(14.43V,0.56A,SOC100%)
+   max 14.57 V, max 5.13 A, SOC 100 %
+   [ OK ] napätie neprekročí absorpčné 14,5 V (+ šum)
+   [ OK ] prúd neprekročí 5 A (+15 % šum)
+   [ OK ] prejde BULK → ABSORPCIA → FLOAT
+   [ OK ] ochrana prepätia nezasiahla zbytočne
+   [ OK ] batéria nabitá
+
+2) AGM 12V, 100W, mraky každých 15 min na 3 min
+   fázy: 0h:BULK → 3.69h:ABSORPCIA(14.45V,4.90A,SOC86%) → 6.19h:FLOAT(14.46V,1.41A,SOC94%)
+   [ OK ] mrak nevrátil nabíjanie do BULK (fáza pokračuje)
+   [ OK ] napriek mrakom dosiahne FLOAT
+
+3) LiFePO4 12V 100Ah, 2x100W paralelne, 15A
+   fázy: 0h:BULK → 13.35h:ABSORPCIA(13.95V,13.82A,SOC92%) → 13.94h:FLOAT(13.98V,3.57A,SOC95%)
+   max 14.04 V, max 14.58 A, SOC 95 %
+   [ OK ] napätie neprekročí 14,0 V (3,50 V/čl.)
+   [ OK ] nikdy nad 14,6 V (3,65 V/čl.)
+   [ OK ] prúd neprekročí 15 A
+   [ OK ] po nabití prejde na float 13,5 V (len drží)
+
+4) LiFePO4 bez floatu, záťaž 3 A
+   fázy: 0h:BULK → 1.45h:ABSORPCIA(13.95V,9.88A,SOC94%) → 1.94h:NABITA(13.96V,3.35A,SOC97%) → 2.90h:BULK(13.17V,0.00A,SOC82%) → 3.28h:ABSORPCIA(13.95V,9.98A,SOC94%) → 3.76h:NABITA(13.98V,3.32A,SOC97%) → 4.73h:BULK(13.17V,0.00A,SOC82%) → 5.11h:ABSORPCIA(13.96V,9.95A,SOC94%) → 5.59h:NABITA(13.95V,3.33A,SOC97%) → 6.54h:BULK(13.19V,0.00A,SOC83%) → 6.90h:ABSORPCIA(13.95V,9.96A,SOC94%) → 7.39h:NABITA(13.97V,3.31A,SOC97%) → 8.34h:BULK(13.18V,0.00A,SOC83%) → 8.71h:ABSORPCIA(13.95V,9.92A,SOC94%) → 9.22h:NABITA(13.99V,3.29A,SOC97%) → 10.33h:BULK(13.19V,0.00A,SOC83%) → 10.76h:ABSORPCIA(13.95V,9.93A,SOC94%) → 11.35h:NABITA(13.98V,3.46A,SOC97%) → 12.45h:BULK(13.18V,0.00A,SOC83%) → 12.87h:ABSORPCIA(13.95V,9.89A,SOC94%) → 13.46h:NABITA(13.95V,3.32A,SOC97%)
+   max 14.08 V
+   [ OK ] po nabití menič stojí (NABITA)
+   [ OK ] po poklese pod 13,2 V znova nabíja
+   [ OK ] napätie neprekročí 14,0 V
+
+5) AGM 24V 100Ah, 2x100W v sérii, 10A
+   fázy: 0h:BULK → 13.79h:ABSORPCIA(28.90V,6.32A,SOC84%) → 16.13h:FLOAT(28.97V,2.46A,SOC91%) → 30.00h:BULK(25.47V,0.00A,SOC92%) → 30.98h:ABSORPCIA(28.90V,1.70A,SOC93%) → 32.62h:FLOAT(28.96V,1.15A,SOC96%)
+   max 29.11 V, max 7.58 A
+   [ OK ] napätie neprekročí 29,0 V
+   [ OK ] dosiahne FLOAT
+
+6a) AGM 12V 50Ah, 5A, batéria sa odpojí
+   ochrana OOV: 0×, max 14.56 V, nad hranicou OOV+0,5 V spolu 0.00 s
+   [ OK ] prepätie na výstupe spolu kratšie ako 0,3 s
+   [ OK ] výstup nevyskočí nad 16,5 V
+
+6b) AGM 12V 200Ah, 100W bez limitu, batéria sa odpojí
+   ochrana OOV: 0×, max 15.06 V, nad hranicou OOV+0,5 V spolu 0.00 s
+   [ OK ] prepätie na výstupe spolu kratšie ako 0,3 s
+   [ OK ] výstup nevyskočí nad 16,5 V
+
+7) Účinnosť MPPT (odobratý / max. výkon panelu, šum prúdu 0,1 A):
+   100 W plné slnko: 98.9 %
+   [ OK ] 100 W plné slnko > 95 %
+   100 W 20 % slnka: 95.0 %
+   [ OK ] 100 W slabé slnko > 90 %
+   10 W plné slnko: 85.3 %
+   [ OK ] 10 W panel > 85 %
+
+8) AGM 3 dni so záťažou 0,3 A
+   fázy: 0h:BULK → 9.34h:ABSORPCIA(14.45V,4.94A,SOC86%) → 11.70h:FLOAT(14.47V,1.67A,SOC94%) → 30.01h:BULK(12.75V,0.00A,SOC97%) → 30.72h:ABSORPCIA(14.45V,1.19A,SOC97%) → 32.60h:FLOAT(14.44V,0.87A,SOC100%) → 54.01h:BULK(12.80V,0.01A,SOC100%) → 54.54h:ABSORPCIA(14.45V,0.84A,SOC100%) → 58.50h:FLOAT(14.45V,0.91A,SOC100%)
+   max 14.59 V, SOC 100 %
+   [ OK ] batéria udržiavaná nabitá
+   [ OK ] bez prebíjania
+
+=== VŠETKO OK: 0 chýb ===
